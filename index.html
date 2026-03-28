@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>État-Major Général des Forces Armées – République du Congo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vert:     #0D3B1E;
+    --vert-clair: #1A5C2E;
+    --or:       #C8A84B;
+    --or-pale:  #E8D080;
+    --noir:     #0A0A0A;
+    --anthracite: #1C1C1C;
+    --gris:     #2E2E2E;
+    --blanc:    #F5F0E8;
+    --rouge:    #7B1A1A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--noir);
+    color: var(--blanc);
+    overflow-x: hidden;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: var(--anthracite);
+    border-bottom: 1px solid rgba(200,168,75,0.2);
+    padding: 6px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(245,240,232,0.5);
+  }
+  .topbar a { color: var(--or); text-decoration: none; margin: 0 8px; font-weight: 600; }
+  .topbar-search {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 2px;
+    padding: 4px 12px;
+  }
+  .topbar-search input {
+    background: none; border: none; outline: none;
+    color: var(--blanc); font-size: 11px; width: 160px;
+    font-family: 'Barlow', sans-serif;
+  }
+  .topbar-search input::placeholder { color: rgba(245,240,232,0.3); }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--or);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .header-logo {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .logo-emblem {
+    width: 52px; height: 52px;
+    border: 2px solid var(--or);
+    border-radius: 50%;
+    background: var(--vert);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-emblem::before {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 30%, rgba(200,168,75,0.15), transparent 70%);
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--or);
+    letter-spacing: 0.1em;
+  }
+  .logo-text span {
+    font-size: 10px;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 2px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 12px; right: 12px;
+    height: 1px;
+    background: var(--or);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  nav a:hover { color: var(--or); }
+  nav a:hover::after { transform: scaleX(1); }
+  nav a.active { color: var(--or); }
+  nav a.active::after { transform: scaleX(1); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    height: 96vh;
+    min-height: 640px;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom,
+        rgba(10,10,10,0.3) 0%,
+        rgba(10,10,10,0.1) 40%,
+        rgba(10,10,10,0.85) 80%,
+        rgba(10,10,10,1) 100%
+      ),
+      linear-gradient(135deg, #0D3B1E 0%, #1A2C1A 30%, #0A0A0A 100%);
+    background-size: cover;
+    background-position: center;
+  }
+  /* Animated military pattern */
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg,
+        rgba(200,168,75,0.03) 0px, rgba(200,168,75,0.03) 1px,
+        transparent 1px, transparent 40px),
+      repeating-linear-gradient(-45deg,
+        rgba(200,168,75,0.03) 0px, rgba(200,168,75,0.03) 1px,
+        transparent 1px, transparent 40px);
+    animation: patternShift 40s linear infinite;
+  }
+  @keyframes patternShift { to { background-position: 200px 200px; } }
+  .hero-overlay-shapes {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-overlay-shapes::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: 10%;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(200,168,75,0.08);
+    border-radius: 50%;
+  }
+  .hero-overlay-shapes::after {
+    content: '';
+    position: absolute;
+    right: 60px; top: 5%;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(200,168,75,0.05);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    position: absolute;
+    top: 50%; right: 10%;
+    transform: translateY(-50%);
+    width: 180px; height: 180px;
+    border: 2px solid rgba(200,168,75,0.3);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 6px;
+    animation: badgePulse 4s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200,168,75,0); }
+    50% { box-shadow: 0 0 0 12px rgba(200,168,75,0.08); }
+  }
+  .hero-badge::before {
+    content: '⚔';
+    font-size: 48px;
+    opacity: 0.5;
+  }
+  .hero-badge span {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    color: rgba(200,168,75,0.6);
+    letter-spacing: 0.2em;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px 80px;
+    max-width: 800px;
+  }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--or); margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--or);
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 5vw, 62px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--blanc);
+    margin-bottom: 16px;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--or);
+    display: block;
+  }
+  .hero-sub {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 36px;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 14px 32px;
+    background: var(--or);
+    color: var(--noir);
+    border: none; cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    background: var(--or-pale);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--blanc);
+    border: 1px solid rgba(245,240,232,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    border-color: var(--or);
+    color: var(--or);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 9px; letter-spacing: 0.2em; color: rgba(245,240,232,0.3);
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(200,168,75,0.4), transparent);
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--vert);
+    border-top: 3px solid var(--or);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 28px 24px;
+    text-align: center;
+    border-right: 1px solid rgba(200,168,75,0.2);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(200,168,75,0.08); }
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--or);
+    display: block;
+  }
+  .stat-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,240,232,0.55);
+    margin-top: 4px;
+  }
+
+  /* ─── SECTIONS GENERAL ─── */
+  section { position: relative; overflow: hidden; }
+  .section-header {
+    text-align: center;
+    padding: 80px 40px 48px;
+  }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--or); margin-bottom: 16px;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; width: 24px; height: 1px; background: var(--or);
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 600;
+    color: var(--blanc);
+    line-height: 1.2;
+  }
+
+  /* ─── MESSAGE CHEF ─── */
+  .chef-section {
+    background: var(--anthracite);
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    align-items: center;
+    min-height: 520px;
+    position: relative;
+  }
+  .chef-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(13,59,30,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .chef-visual {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+  }
+  .chef-photo-placeholder {
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(28,28,28,0.8) 100%),
+      linear-gradient(135deg, #1A5C2E 0%, #0D3B1E 50%, #0A2012 100%);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 32px;
+    font-family: 'Cinzel', serif;
+    font-size: 80px;
+    color: rgba(200,168,75,0.3);
+  }
+  .chef-stripe {
+    position: absolute;
+    top: 0; right: 0;
+    width: 4px; height: 100%;
+    background: var(--or);
+  }
+  .chef-content {
+    padding: 64px 72px 64px 48px;
+    position: relative; z-index: 1;
+  }
+  .chef-quote {
+    font-size: 72px;
+    color: var(--or);
+    opacity: 0.25;
+    font-family: 'Cinzel', serif;
+    line-height: 0.6;
+    margin-bottom: 20px;
+  }
+  .chef-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.8);
+    margin-bottom: 24px;
+  }
+  .chef-signature {
+    display: flex; align-items: center; gap: 16px;
+    margin-top: 32px;
+  }
+  .chef-signature-line {
+    width: 40px; height: 2px; background: var(--or);
+  }
+  .chef-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--or);
+    letter-spacing: 0.1em;
+  }
+  .chef-title-label {
+    font-size: 11px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── ACTUALITÉS ─── */
+  .news-section {
+    background: var(--noir);
+    padding: 0 40px 80px;
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 2px;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .news-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+    background: var(--gris);
+  }
+  .news-card:first-child { aspect-ratio: unset; grid-row: span 1; }
+  .news-bg {
+    width: 100%; height: 100%;
+    min-height: 260px;
+    background: linear-gradient(135deg, #1A3320 0%, #0D1A0F 100%);
+    transition: transform 0.6s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; color: rgba(200,168,75,0.15);
+    position: absolute; inset: 0;
+  }
+  .news-card:hover .news-bg { transform: scale(1.05); }
+  .news-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.3) 60%, transparent 100%);
+  }
+  .news-meta {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+  .news-tag {
+    display: inline-block;
+    font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--or);
+    border: 1px solid rgba(200,168,75,0.4);
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+  .news-headline {
+    font-family: 'Cinzel', serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--blanc);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .news-card:first-child .news-headline { font-size: 22px; }
+  .news-date {
+    font-size: 11px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.1em;
+  }
+  .news-cta {
+    text-align: center;
+    padding: 48px 0 0;
+  }
+
+  /* ─── FORCES ARMÉES ─── */
+  .forces-section {
+    background: var(--vert);
+    padding: 0 0 80px;
+    position: relative;
+  }
+  .forces-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,0.15) 0, rgba(0,0,0,0.15) 1px,
+        transparent 1px, transparent 80px);
+    pointer-events: none;
+  }
+  .forces-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .force-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 480px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    cursor: pointer;
+    border-right: 1px solid rgba(200,168,75,0.15);
+  }
+  .force-card:last-child { border-right: none; }
+  .force-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, var(--vert-clair) 0%, var(--vert) 50%, var(--noir) 100%);
+    transition: transform 0.6s;
+  }
+  .force-card:hover .force-bg { transform: scale(1.04); }
+  .force-icon {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    font-size: 80px;
+    opacity: 0.12;
+    transition: opacity 0.3s;
+  }
+  .force-card:hover .force-icon { opacity: 0.2; }
+  .force-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.2) 100%);
+  }
+  .force-content {
+    position: relative; z-index: 1;
+    padding: 32px;
+  }
+  .force-badge {
+    display: inline-block;
+    width: 48px; height: 48px;
+    border: 2px solid var(--or);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .force-name {
+    font-family: 'Cinzel', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--blanc);
+    margin-bottom: 8px;
+  }
+  .force-mission {
+    font-size: 13px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .force-link {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--or); font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer;
+  }
+  .force-link::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .force-card:hover .force-link::after { transform: translateX(4px); }
+
+  /* ─── OPÉRATIONS ─── */
+  .ops-section {
+    background: var(--noir);
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+  .ops-content {
+    padding: 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .ops-list {
+    margin: 32px 0;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .ops-item {
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .ops-item:hover { padding-left: 8px; }
+  .ops-item:hover .ops-num { color: var(--or); }
+  .ops-num {
+    font-family: 'Cinzel', serif;
+    font-size: 32px; font-weight: 700;
+    color: rgba(200,168,75,0.25);
+    width: 56px; flex-shrink: 0;
+    transition: color 0.3s;
+  }
+  .ops-info strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--blanc);
+    margin-bottom: 4px;
+  }
+  .ops-info span {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+  }
+  .ops-visual {
+    position: relative;
+    background: linear-gradient(135deg, #0D3B1E 0%, #1A1A1A 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .ops-visual::before {
+    content: '🗺';
+    font-size: 120px;
+    opacity: 0.08;
+  }
+  .ops-visual-lines {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(200,168,75,0.08) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200,168,75,0.08) 40px);
+  }
+  .ops-dots {
+    position: absolute;
+  }
+  .ops-dot {
+    width: 10px; height: 10px;
+    background: var(--or);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 0 4px rgba(200,168,75,0.2), 0 0 0 8px rgba(200,168,75,0.1);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  .ops-dot:nth-child(1) { top: 30%; left: 40%; animation-delay: 0s; }
+  .ops-dot:nth-child(2) { top: 55%; left: 60%; animation-delay: 0.7s; }
+  .ops-dot:nth-child(3) { top: 70%; left: 30%; animation-delay: 1.4s; }
+  @keyframes dotPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(200,168,75,0.2), 0 0 0 8px rgba(200,168,75,0.1); }
+    50% { box-shadow: 0 0 0 8px rgba(200,168,75,0.15), 0 0 0 16px rgba(200,168,75,0.05); }
+  }
+
+  /* ─── COOPÉRATION ─── */
+  .coop-section {
+    background: var(--anthracite);
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .partners-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    margin: 48px 0;
+    opacity: 0.6;
+  }
+  .partner-logo {
+    padding: 14px 28px;
+    border: 1px solid rgba(200,168,75,0.25);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: rgba(245,240,232,0.6);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .partner-logo:hover {
+    border-color: var(--or);
+    color: var(--or);
+    opacity: 1;
+  }
+  .coop-tags {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .coop-tag {
+    font-size: 11px; letter-spacing: 0.15em;
+    padding: 8px 20px;
+    border: 1px solid rgba(245,240,232,0.15);
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+  }
+
+  /* ─── ARMÉE & NATION ─── */
+  .nation-section {
+    background: var(--vert);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .nation-card {
+    padding: 48px 32px;
+    border-right: 1px solid rgba(200,168,75,0.15);
+    text-align: center;
+    transition: background 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .nation-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 50%; right: 50%;
+    height: 3px; background: var(--or);
+    transition: all 0.3s;
+  }
+  .nation-card:hover::before { left: 0; right: 0; }
+  .nation-card:last-child { border-right: none; }
+  .nation-card:hover { background: rgba(200,168,75,0.06); }
+  .nation-icon { font-size: 40px; margin-bottom: 16px; }
+  .nation-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--blanc); margin-bottom: 10px;
+  }
+  .nation-desc {
+    font-size: 12px;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.6;
+  }
+
+  /* ─── RECRUTEMENT ─── */
+  .recruit-section {
+    background: var(--noir);
+    position: relative;
+    overflow: hidden;
+    padding: 100px 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .recruit-section::before {
+    content: '';
+    position: absolute; right: 0; top: 0;
+    width: 50%; height: 100%;
+    background: linear-gradient(135deg, var(--vert) 0%, var(--noir) 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .recruit-content { position: relative; z-index: 1; }
+  .recruit-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    color: var(--blanc);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .recruit-title em { font-style: normal; color: var(--or); display: block; }
+  .recruit-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px; font-style: italic;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .recruit-steps {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .recruit-step {
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--or);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .recruit-step:hover { background: rgba(200,168,75,0.08); transform: translateX(4px); }
+  .step-num {
+    font-family: 'Cinzel', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--or); opacity: 0.6;
+    flex-shrink: 0; width: 36px;
+  }
+  .step-text strong {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--blanc); margin-bottom: 2px;
+  }
+  .step-text span { font-size: 12px; color: rgba(245,240,232,0.4); }
+
+  /* ─── GALERIE MÉDIAS ─── */
+  .media-section {
+    background: var(--anthracite);
+    padding: 0 0 80px;
+  }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 2px;
+    margin-bottom: 40px;
+  }
+  .media-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--gris);
+    cursor: pointer;
+  }
+  .media-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .media-item:nth-child(4) { grid-column: span 2; }
+  .media-bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1A3320 0%, #0D1A0F 100%);
+    transition: transform 0.5s;
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; inset: 0;
+    font-size: 36px; color: rgba(200,168,75,0.15);
+  }
+  .media-item:hover .media-bg { transform: scale(1.08); }
+  .media-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,10,10,0);
+    transition: background 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .media-item:hover .media-overlay { background: rgba(10,10,10,0.4); }
+  .media-play {
+    width: 40px; height: 40px;
+    border: 2px solid var(--blanc);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    opacity: 0; transform: scale(0.8);
+    transition: all 0.3s;
+  }
+  .media-item:hover .media-play { opacity: 1; transform: scale(1); }
+  .media-type {
+    position: absolute; top: 10px; left: 10px;
+    font-size: 9px; letter-spacing: 0.2em;
+    background: var(--or); color: var(--noir);
+    padding: 3px 8px; font-weight: 700;
+  }
+
+  /* ─── COMMUNIQUÉS ─── */
+  .communiques-section {
+    background: var(--vert);
+    padding: 64px 80px;
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .communiques-label {
+    font-family: 'Cinzel', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--blanc);
+    line-height: 1.3;
+  }
+  .communiques-label span { color: var(--or); display: block; }
+  .communiques-list { display: flex; flex-direction: column; gap: 0; }
+  .communique-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(200,168,75,0.15);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .communique-item:hover { padding-left: 12px; }
+  .communique-dot {
+    width: 6px; height: 6px;
+    background: var(--or); border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .communique-text strong {
+    display: block; font-size: 14px; color: var(--blanc);
+    margin-bottom: 3px; font-weight: 500;
+  }
+  .communique-text span { font-size: 11px; color: rgba(245,240,232,0.4); }
+  .communique-arrow {
+    font-size: 18px; color: rgba(200,168,75,0.4);
+    transition: all 0.3s;
+  }
+  .communique-item:hover .communique-arrow { color: var(--or); transform: translateX(4px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--noir);
+    border-top: 1px solid rgba(200,168,75,0.2);
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding: 64px 80px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .footer-emblem {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(200,168,75,0.4);
+    border-radius: 50%;
+    background: var(--vert);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .footer-brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; color: var(--or);
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+  .footer-desc {
+    font-size: 13px;
+    color: rgba(245,240,232,0.35);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .footer-contact p {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 6px;
+  }
+  .footer-contact strong { color: rgba(245,240,232,0.7); }
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; letter-spacing: 0.15em;
+    color: var(--or);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(200,168,75,0.2);
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-links a::before { content: '›'; color: var(--or); }
+  .footer-links a:hover { color: var(--blanc); }
+  .footer-bottom {
+    border-top: 1px solid rgba(245,240,232,0.06);
+    padding: 20px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 11px;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.08em;
+  }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(200,168,75,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: rgba(245,240,232,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .social-link:hover { border-color: var(--or); color: var(--or); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE BASIC ─── */
+  @media (max-width: 1024px) {
+    nav { display: none; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .chef-section { grid-template-columns: 1fr; }
+    .chef-visual { height: 300px; }
+    .forces-grid { grid-template-columns: 1fr; }
+    .ops-section { grid-template-columns: 1fr; }
+    .nation-section { grid-template-columns: repeat(2, 1fr); }
+    .recruit-section { grid-template-columns: 1fr; padding: 60px 40px; }
+    .recruit-section::before { display: none; }
+    .media-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; }
+    .media-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .media-item:nth-child(4) { grid-column: span 1; }
+    .communiques-section { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <span>République du Congo</span>
+    &nbsp;|&nbsp;
+    <a href="#">FR</a> <a href="#">EN</a>
+  </div>
+  <div class="topbar-search">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Rechercher...">
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">
+    <div class="logo-emblem">⚜</div>
+    <div class="logo-text">
+      <strong>ÉTAT-MAJOR GÉNÉRAL</strong>
+      <span>Forces Armées Congolaises</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#" class="active">Accueil</a>
+    <a href="#">État-Major</a>
+    <a href="#">Forces Armées</a>
+    <a href="#">Opérations</a>
+    <a href="#">Coopération</a>
+    <a href="#">Actualités</a>
+    <a href="#">Recrutement</a>
+    <a href="#">Médias</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-overlay-shapes"></div>
+  <div class="hero-badge"><span>FORCES ARMÉES<br>CONGOLAISES</span></div>
+  <div class="hero-content">
+    <div class="hero-label">République du Congo — Brazzaville</div>
+    <h1 class="hero-title">
+      État-Major Général
+      <em>des Forces Armées</em>
+    </h1>
+    <p class="hero-sub">Garantir la défense de la nation, la sécurité du territoire et la paix dans la région.</p>
+    <div class="hero-btns">
+      <a href="#forces" class="btn-primary">Découvrir les forces</a>
+      <a href="#actualites" class="btn-outline">Actualités</a>
+    </div>
+  </div>
+  <div class="hero-scroll">DÉFILER</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <div class="stat-label">Armées</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">12</span>
+    <div class="stat-label">Régions militaires</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">60+</span>
+    <div class="stat-label">Années de souveraineté</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">15+</span>
+    <div class="stat-label">Partenaires internationaux</div>
+  </div>
+</div>
+
+<!-- MESSAGE DU CHEF D'ÉTAT-MAJOR -->
+<section class="chef-section">
+  <div class="chef-visual">
+    <div class="chef-photo-placeholder">⚔</div>
+    <div class="chef-stripe"></div>
+  </div>
+  <div class="chef-content">
+    <div class="chef-quote">"</div>
+    <p class="chef-text">
+      Les Forces Armées Congolaises sont l'expression de la souveraineté nationale et le bouclier de notre peuple.
+      Notre engagement est total envers la République, ses institutions et ses citoyens.
+      Ensemble, nous œuvrons pour une armée moderne, professionnelle et au service de la paix.
+    </p>
+    <div class="section-eyebrow" style="justify-content:flex-start; margin-top:24px;">
+      <span>Message du Chef d'État-Major</span>
+    </div>
+    <div class="chef-signature">
+      <div class="chef-signature-line"></div>
+      <div>
+        <div class="chef-name">Général [Nom Prénom]</div>
+        <div class="chef-title-label">Chef d'État-Major Général des Forces Armées</div>
+      </div>
+    </div>
+    <a href="#" class="btn-outline" style="display:inline-block; margin-top:32px; font-size:10px;">Lire le message complet</a>
+  </div>
+</section>
+
+<!-- ACTUALITÉS -->
+<section id="actualites" class="news-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Dernières nouvelles</div>
+    <h2 class="section-title">Actualités</h2>
+  </div>
+  <div class="news-grid reveal">
+    <div class="news-card">
+      <div class="news-bg">🪖</div>
+      <div class="news-overlay"></div>
+      <div class="news-meta">
+        <div class="news-tag">À la une</div>
+        <div class="news-headline">Exercices militaires conjoints dans la région du Pool — Les FAC renforcent leurs capacités opérationnelles</div>
+        <div class="news-date">15 Mars 2025</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-bg">🏅</div>
+      <div class="news-overlay"></div>
+      <div class="news-meta">
+        <div class="news-tag">Institution</div>
+        <div class="news-headline">Cérémonie de promotion des officiers supérieurs</div>
+        <div class="news-date">10 Mars 2025</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-bg">🤝</div>
+      <div class="news-overlay"></div>
+      <div class="news-meta">
+        <div class="news-tag">Diplomatie</div>
+        <div class="news-headline">Visite officielle de la délégation militaire française</div>
+        <div class="news-date">5 Mars 2025</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-bg">🛡</div>
+      <div class="news-overlay"></div>
+      <div class="news-meta">
+        <div class="news-tag">Opérations</div>
+        <div class="news-headline">Opération sécurisation du corridor Brazzaville–Pointe-Noire</div>
+        <div class="news-date">1 Mars 2025</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-bg">🌍</div>
+      <div class="news-overlay"></div>
+      <div class="news-meta">
+        <div class="news-tag">Humanitaire</div>
+        <div class="news-headline">Aide aux populations du département de la Likouala</div>
+        <div class="news-date">26 Fév. 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="news-cta">
+    <a href="#" class="btn-outline">Voir toutes les actualités</a>
+  </div>
+</section>
+
+<!-- FORCES ARMÉES -->
+<section id="forces" class="forces-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Nos composantes</div>
+    <h2 class="section-title">Les Forces Armées</h2>
+  </div>
+  <div class="forces-grid">
+    <div class="force-card reveal">
+      <div class="force-bg"></div>
+      <div class="force-icon">🪖</div>
+      <div class="force-overlay"></div>
+      <div class="force-content">
+        <div class="force-badge">🪖</div>
+        <div class="force-name">Armée de Terre</div>
+        <p class="force-mission">Défense du territoire national, maintien de la paix intérieure et projection de forces dans les opérations régionales africaines.</p>
+        <div class="force-link">En savoir plus</div>
+      </div>
+    </div>
+    <div class="force-card reveal reveal-delay-1">
+      <div class="force-bg"></div>
+      <div class="force-icon">✈️</div>
+      <div class="force-overlay"></div>
+      <div class="force-content">
+        <div class="force-badge">✈️</div>
+        <div class="force-name">Armée de l'Air</div>
+        <p class="force-mission">Surveillance et contrôle de l'espace aérien congolais, transport tactique et appui aux opérations terrestres.</p>
+        <div class="force-link">En savoir plus</div>
+      </div>
+    </div>
+    <div class="force-card reveal reveal-delay-2">
+      <div class="force-bg"></div>
+      <div class="force-icon">⚓</div>
+      <div class="force-overlay"></div>
+      <div class="force-content">
+        <div class="force-badge">⚓</div>
+        <div class="force-name">Marine Nationale</div>
+        <p class="force-mission">Protection des eaux territoriales, sécurité maritime du fleuve Congo et des côtes atlantiques de la République.</p>
+        <div class="force-link">En savoir plus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPÉRATIONS -->
+<section class="ops-section">
+  <div class="ops-content reveal">
+    <div class="section-eyebrow" style="justify-content:flex-start;">Engagement opérationnel</div>
+    <h2 class="section-title" style="text-align:left; margin-top:16px;">Opérations<br>& Missions</h2>
+    <div class="ops-list">
+      <div class="ops-item">
+        <div class="ops-num">01</div>
+        <div class="ops-info">
+          <strong>Exercices Militaires</strong>
+          <span>Entraînements interarmes — exercices régionaux</span>
+        </div>
+      </div>
+      <div class="ops-item">
+        <div class="ops-num">02</div>
+        <div class="ops-info">
+          <strong>Opérations Nationales</strong>
+          <span>Sécurisation du territoire — maintien de l'ordre</span>
+        </div>
+      </div>
+      <div class="ops-item">
+        <div class="ops-num">03</div>
+        <div class="ops-info">
+          <strong>Missions Internationales</strong>
+          <span>ONU — UA — CEEAC — opérations de paix en Afrique</span>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="btn-primary" style="display:inline-block; margin-top:32px;">Découvrir les missions</a>
+  </div>
+  <div class="ops-visual">
+    <div class="ops-visual-lines"></div>
+    <div class="ops-dots">
+      <div class="ops-dot"></div>
+      <div class="ops-dot"></div>
+      <div class="ops-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COOPÉRATION -->
+<section class="coop-section reveal">
+  <div class="section-eyebrow">Diplomatie militaire</div>
+  <h2 class="section-title">Coopération Internationale</h2>
+  <div class="partners-strip">
+    <div class="partner-logo">ONU</div>
+    <div class="partner-logo">UNION AFRICAINE</div>
+    <div class="partner-logo">CEEAC</div>
+    <div class="partner-logo">FRANCE</div>
+    <div class="partner-logo">USA — AFRICOM</div>
+    <div class="partner-logo">OIF</div>
+  </div>
+  <div class="coop-tags">
+    <div class="coop-tag">Exercices conjoints</div>
+    <div class="coop-tag">Formations militaires</div>
+    <div class="coop-tag">Visites officielles</div>
+    <div class="coop-tag">Échanges d'expériences</div>
+  </div>
+  <div style="margin-top:40px;">
+    <a href="#" class="btn-outline">Voir la coopération militaire</a>
+  </div>
+</section>
+
+<!-- ARMÉE & NATION -->
+<section class="nation-section">
+  <div class="nation-card reveal">
+    <div class="nation-icon">🏘</div>
+    <div class="nation-title">Aide aux Populations</div>
+    <p class="nation-desc">Assistance humanitaire dans les zones isolées et les quartiers défavorisés.</p>
+  </div>
+  <div class="nation-card reveal reveal-delay-1">
+    <div class="nation-icon">🚨</div>
+    <div class="nation-title">Secours aux Catastrophes</div>
+    <p class="nation-desc">Intervention d'urgence lors d'inondations, incendies et catastrophes naturelles.</p>
+  </div>
+  <div class="nation-card reveal reveal-delay-2">
+    <div class="nation-icon">🤲</div>
+    <div class="nation-title">Actions Humanitaires</div>
+    <p class="nation-desc">Campagnes médicales, distribution alimentaire et construction d'infrastructures.</p>
+  </div>
+  <div class="nation-card reveal reveal-delay-3">
+    <div class="nation-icon">🏗</div>
+    <div class="nation-title">Soutien au Développement</div>
+    <p class="nation-desc">Participation aux grands travaux nationaux et à l'aménagement du territoire.</p>
+  </div>
+</section>
+
+<!-- RECRUTEMENT -->
+<section class="recruit-section">
+  <div class="recruit-content reveal">
+    <div class="section-eyebrow" style="justify-content:flex-start;">Rejoindre les FAC</div>
+    <h2 class="recruit-title">
+      Servez votre
+      <em>Nation</em>
+    </h2>
+    <p class="recruit-desc">Les Forces Armées Congolaises recherchent des femmes et des hommes déterminés, prêts à s'engager pour la patrie.</p>
+    <a href="#" class="btn-primary">Voir les opportunités</a>
+  </div>
+  <div class="recruit-steps reveal">
+    <div class="recruit-step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <strong>Conditions d'éligibilité</strong>
+        <span>Nationalité, âge, niveau scolaire, aptitude physique</span>
+      </div>
+    </div>
+    <div class="recruit-step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <strong>Processus de sélection</strong>
+        <span>Dépôt de dossier, tests écrits, visite médicale</span>
+      </div>
+    </div>
+    <div class="recruit-step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <strong>Formation & Carrière</strong>
+        <span>Centres de formation, évolution de grade, spécialités</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE MÉDIAS -->
+<section class="media-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Photos & Vidéos</div>
+    <h2 class="section-title">Galerie Médias</h2>
+  </div>
+  <div class="media-grid reveal">
+    <div class="media-item">
+      <div class="media-bg">🪖</div>
+      <div class="media-overlay"><div class="media-play">▶</div></div>
+      <div class="media-type">VIDÉO</div>
+    </div>
+    <div class="media-item">
+      <div class="media-bg">🏅</div>
+      <div class="media-overlay"><div class="media-play">⊕</div></div>
+      <div class="media-type">PHOTO</div>
+    </div>
+    <div class="media-item">
+      <div class="media-bg">✈️</div>
+      <div class="media-overlay"><div class="media-play">⊕</div></div>
+      <div class="media-type">PHOTO</div>
+    </div>
+    <div class="media-item">
+      <div class="media-bg">⚓</div>
+      <div class="media-overlay"><div class="media-play">▶</div></div>
+      <div class="media-type">VIDÉO</div>
+    </div>
+    <div class="media-item">
+      <div class="media-bg">🌍</div>
+      <div class="media-overlay"><div class="media-play">⊕</div></div>
+      <div class="media-type">PHOTO</div>
+    </div>
+    <div class="media-item">
+      <div class="media-bg">🤝</div>
+      <div class="media-overlay"><div class="media-play">⊕</div></div>
+      <div class="media-type">PHOTO</div>
+    </div>
+    <div class="media-item">
+      <div class="media-bg">🏗</div>
+      <div class="media-overlay"><div class="media-play">⊕</div></div>
+      <div class="media-type">PHOTO</div>
+    </div>
+  </div>
+  <div style="text-align:center;">
+    <a href="#" class="btn-outline">Voir toutes les photos</a>
+  </div>
+</section>
+
+<!-- COMMUNIQUÉS -->
+<section class="communiques-section">
+  <div class="reveal">
+    <div class="communiques-label">
+      Communiqués<br>
+      <span>Officiels</span>
+    </div>
+    <p style="font-size:13px; color:rgba(245,240,232,0.4); margin-top:16px; line-height:1.7;">
+      Retrouvez l'ensemble des communiqués officiels, déclarations et notes de l'État-Major Général.
+    </p>
+    <a href="#" class="btn-primary" style="display:inline-block; margin-top:28px;">Tous les communiqués</a>
+  </div>
+  <div class="communiques-list reveal">
+    <div class="communique-item">
+      <div class="communique-dot"></div>
+      <div class="communique-text">
+        <strong>Exercice militaire conjoint « MAKONGA 2025 » — Bilan et résultats</strong>
+        <span>Communiqué officiel — 18 Mars 2025</span>
+      </div>
+      <div class="communique-arrow">›</div>
+    </div>
+    <div class="communique-item">
+      <div class="communique-dot"></div>
+      <div class="communique-text">
+        <strong>Nomination de hauts gradés au sein des Forces Armées Congolaises</strong>
+        <span>Décret présidentiel — 12 Mars 2025</span>
+      </div>
+      <div class="communique-arrow">›</div>
+    </div>
+    <div class="communique-item">
+      <div class="communique-dot"></div>
+      <div class="communique-text">
+        <strong>Visite officielle de la délégation militaire de la République du Gabon</strong>
+        <span>Note d'information — 8 Mars 2025</span>
+      </div>
+      <div class="communique-arrow">›</div>
+    </div>
+    <div class="communique-item">
+      <div class="communique-dot"></div>
+      <div class="communique-text">
+        <strong>Clôture de la campagne de recrutement 2024–2025</strong>
+        <span>Avis officiel — 28 Fév. 2025</span>
+      </div>
+      <div class="communique-arrow">›</div>
+    </div>
+    <div class="communique-item">
+      <div class="communique-dot"></div>
+      <div class="communique-text">
+        <strong>Participation des FAC à la mission MINUSCA — Rapport trimestriel</strong>
+        <span>Rapport officiel — 20 Fév. 2025</span>
+      </div>
+      <div class="communique-arrow">›</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-emblem">⚜</div>
+        <div class="footer-brand-name">État-Major Général<br>des Forces Armées</div>
+      </div>
+      <p class="footer-desc">
+        Les Forces Armées Congolaises assurent la défense de la République du Congo,
+        la protection de ses citoyens et le maintien de la paix régionale.
+      </p>
+      <div class="footer-contact">
+        <p><strong>Adresse :</strong> Avenue de l'Armée, Brazzaville, Congo</p>
+        <p><strong>Téléphone :</strong> +242 06 000 00 00</p>
+        <p><strong>Email :</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f89b97968c999b8cb89d8c998cd5959992978ad69f978d8ed69b9f">[email&#160;protected]</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <div class="footer-links">
+        <a href="#">Accueil</a>
+        <a href="#">L'État-Major</a>
+        <a href="#">Forces Armées</a>
+        <a href="#">Opérations</a>
+        <a href="#">Recrutement</a>
+        <a href="#">Actualités</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Institutions</div>
+      <div class="footer-links">
+        <a href="#">Présidence de la République</a>
+        <a href="#">Ministère de la Défense</a>
+        <a href="#">Gouvernement du Congo</a>
+        <a href="#">Parlement National</a>
+        <a href="#">CEEAC</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Liens Utiles</div>
+      <div class="footer-links">
+        <a href="#">Appels d'offres</a>
+        <a href="#">Recrutement en ligne</a>
+        <a href="#">Galerie médias</a>
+        <a href="#">Communiqués officiels</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 État-Major Général des Forces Armées — République du Congo. Tous droits réservés.</p>
+    <div class="social-links">
+      <a class="social-link" href="#" title="Facebook">f</a>
+      <a class="social-link" href="#" title="YouTube">▶</a>
+      <a class="social-link" href="#" title="Telegram">✈</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animated counter for stats
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = [
+          { el: document.querySelectorAll('.stat-num')[0], val: 3, suf: '' },
+          { el: document.querySelectorAll('.stat-num')[1], val: 12, suf: '' },
+          { el: document.querySelectorAll('.stat-num')[2], val: 60, suf: '+' },
+          { el: document.querySelectorAll('.stat-num')[3], val: 15, suf: '+' },
+        ];
+        nums.forEach(({ el, val, suf }) => animateCount
